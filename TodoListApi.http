@@ -1,0 +1,70 @@
+@TodoListApi_HostAddress = http://localhost:5113
+
+### GET todas las tareas
+GET {{TodoListApi_HostAddress}}/api/Todo
+Accept: application/json
+
+###
+
+### GET con filtro: solo completadas
+GET {{TodoListApi_HostAddress}}/api/Todo?isCompleted=true
+Accept: application/json
+
+###
+
+### GET con filtro: por título
+GET {{TodoListApi_HostAddress}}/api/Todo?title=practica
+Accept: application/json
+
+###
+
+### GET con filtro: por fecha de creación
+GET {{TodoListApi_HostAddress}}/api/Todo?createdAt=2026-03-24
+Accept: application/json
+
+###
+
+### GET una tarea por ID (cambia el GUID por uno real)
+GET {{TodoListApi_HostAddress}}/api/Todo/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+### POST crear nueva tarea (solo title, description, isCompleted)
+POST {{TodoListApi_HostAddress}}/api/Todo
+Content-Type: application/json
+
+{
+  "title": "Práctica 4 - .NET",
+  "description": "Se ha terminado el código de la práctica 4",
+  "isCompleted": true
+}
+
+###
+
+### PUT actualizar tarea completa (sin ID ni fechas en el body)
+PUT {{TodoListApi_HostAddress}}/api/Todo/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "title": "Práctica 4 - Actualizada",
+  "description": "Nueva descripción",
+  "isCompleted": false
+}
+
+###
+
+### PATCH actualización parcial
+PATCH {{TodoListApi_HostAddress}}/api/Todo/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+###
+
+### DELETE eliminar tarea
+DELETE {{TodoListApi_HostAddress}}/api/Todo/00000000-0000-0000-0000-000000000000
+
+###
